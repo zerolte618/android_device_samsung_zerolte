@@ -9,7 +9,7 @@
 set -e
 
 VENDOR=samsung
-DEVICE=zeroflte
+DEVICE=zerolte
 
 # Load extract_utils and do some sanity checks
 MY_DIR="${BASH_SOURCE%/*}"
@@ -53,7 +53,6 @@ if [ -z "${SRC}" ]; then
     SRC="adb"
 fi
 
-
 # Initialize the helper
 setup_vendor "${DEVICE}" "${VENDOR}" "${ANDROID_ROOT}" false "${CLEAN_VENDOR}"
 
@@ -62,7 +61,7 @@ extract "${MY_DIR}/proprietary-files.txt" "${SRC}" "${KANG}" --section "${SECTIO
 # Fix proprietary blobs
 BLOB_ROOT="$ANDROID_ROOT"/vendor/"$VENDOR"/"$DEVICE"/proprietary
 
-"${PATCHELF}" --remove-needed libstdc++.so $BLOB_ROOT/vendor/lib/soundfx/libLifevibes_lvverx.so
-"${PATCHELF}" --remove-needed libstdc++.so $BLOB_ROOT/vendor/lib/soundfx/libLifevibes_lvvetx.so
+"${PATCHELF}" --remove-needed libstdc++.so "$BLOB_ROOT"/vendor/lib/soundfx/libLifevibes_lvverx.so
+"${PATCHELF}" --remove-needed libstdc++.so "$BLOB_ROOT"/vendor/lib/soundfx/libLifevibes_lvvetx.so
 
 "${MY_DIR}/setup-makefiles.sh"
