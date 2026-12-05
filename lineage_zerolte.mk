@@ -14,7 +14,7 @@
 # limitations under the License.
 #
 
-DEVICE_PATH := device/samsung/zeroflte
+DEVICE_PATH := device/samsung/zerolte
 
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
@@ -28,16 +28,16 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Set those variables here to overwrite the inherited values.
-PRODUCT_NAME := lineage_zeroflte
-PRODUCT_DEVICE := zeroflte
-PRODUCT_MODEL := SM-G920F
+PRODUCT_NAME := lineage_zerolte
+PRODUCT_DEVICE := zerolte
+PRODUCT_MODEL := SM-G925F
 PRODUCT_BRAND := samsung
 PRODUCT_MANUFACTURER := samsung
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
 
 # Use the latest approved GMS identifiers
 PRODUCT_BUILD_PROP_OVERRIDES += \
-	DeviceProduct=zerofltexx \
-	BuildDesc="zerofltexx-user 7.0 NRD90M G920FXXU6EVG1 release-keys"
+	DeviceProduct=zeroltexx \
+	BuildDesc="zeroltexx-user 7.0 NRD90M G925FXXU6EVG1 release-keys"
 
-BUILD_FINGERPRINT := samsung/zerofltexx/zeroflte:7.0/NRD90M/G920FXXU6EVG1:user/release-keys
+BUILD_FINGERPRINT := samsung/zeroltexx/zerolte:7.0/NRD90M/G925FXXU6EVG1:user/release-keys
